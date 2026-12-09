@@ -45,6 +45,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "slippi_online/so_platform.h"
 #include "slippi_online/so_diag.h"
 #include "slippi_online/so_exi.h"
+#include "slippi_online/so_padpoll.h"
 #include "net.h"
 
 #include "../common/include/KernelBoot.h"
@@ -627,6 +628,10 @@ int _main( int argc, char *argv[] )
 
 		// Native SI is always enabled in Slippi Nintendont
 		//if (DisableSIPatch == 0) SIUpdateRegisters();
+		// (config.ini pad_poll_1ms: the controller ports polled once a millisecond; the config
+		// is only read with the network on)
+		if (UseNetwork == 1)
+			so_padpoll_tick();
 
 		StreamUpdateRegisters();
 		CheckOSReport();

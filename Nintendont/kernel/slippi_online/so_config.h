@@ -163,6 +163,9 @@ typedef struct {
 	/* Tests: the pad read 15 ms before the retrace, after the SI's first answer of the field, which it
 	 * then plays (rollback.c, POLL_ANSWER_BEFORE): 8.3 ms more lag, 8 ms more for each frame's work. */
 	u8 rollback_answer_early;
+	/* The controller ports polled about once a millisecond, as a 1000 Hz adapter on a PC, instead of
+	 * Melee's twice a field (so_padpoll.c): 1, or 0 (default) as Melee has it. */
+	u8 pad_poll_1ms;
 	u16 rollback_sync_most_us;
 	/* staying level: behind by this much (us, by the Wii's reckoning) it starts, ahead of
 	 * minus this it stops (0: 2500 and 1500); frames end early 2 ms past the start */
